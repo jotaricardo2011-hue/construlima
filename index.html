@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construlima – Construtora em Amparo/SP</title>
+<meta name="description" content="Construlima: projeto e construção, reformas em geral, porcelanatos e azulejos em Amparo/SP e região. Realizamos o seu sonho da casa própria.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#178a3a; --verde-esc:#0f6a2b;
+  --verm:#d0312d; --azul:#1d2a44;
+  --cinza:#e7e7e7; --texto:#1b1b1b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+section{scroll-margin-top:96px}
+body{font-family:Roboto,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1140px,92%);margin:0 auto}
+
+/* ---------- topo ---------- */
+header{position:sticky;top:0;z-index:50;background:#fafafa;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.topo{display:flex;align-items:center;justify-content:space-between;height:96px}
+.marca{display:flex;align-items:center;gap:10px}
+.marca svg{height:62px;width:auto}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{font-family:Montserrat,sans-serif;font-size:13px;font-weight:500;letter-spacing:.3px;text-transform:uppercase;color:#222;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover{color:var(--verde);border-color:var(--verde)}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.menu-btn span{display:block;width:26px;height:3px;background:var(--azul);margin:5px auto;border-radius:2px;transition:.25s}
+
+/* ---------- capa ---------- */
+.capa{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--azul)}
+.capa-fundo{position:absolute;inset:-30px;background:url(img/p01.jpg) center/cover;filter:blur(6px) brightness(.55);transform:scale(1.05)}
+.capa-mosaico{position:absolute;right:4%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(3,150px);gap:10px}
+.capa-mosaico img{width:150px;height:260px;object-fit:cover;border-radius:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.capa-mosaico img:nth-child(2){transform:translateY(-28px)}
+.capa-txt{position:relative;padding:0 0 90px;color:#fff;max-width:560px}
+.capa-txt small{display:inline-block;font-family:Montserrat;font-weight:600;font-size:13px;letter-spacing:2px;text-transform:uppercase;background:var(--verm);padding:4px 12px;border-radius:3px;margin-bottom:18px}
+.capa-txt h1{font-family:Montserrat;font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.1;margin-bottom:16px}
+.capa-txt p{font-size:18px;opacity:.9;margin-bottom:30px}
+.botoes{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-block;font-family:Montserrat;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.4px;color:#fff;background:var(--verde);padding:13px 22px;border-radius:5px;box-shadow:rgba(0,0,0,.16) 0 10px 30px -8px;transition:transform .15s,background .2s}
+.btn:hover{background:var(--verde-esc);transform:translateY(-2px)}
+.btn.verm{background:var(--verm)}
+.btn.verm:hover{background:#a92521}
+
+/* ---------- serviços ---------- */
+.servicos{background:var(--cinza);padding:80px 0 70px}
+.grade-serv{display:grid;grid-template-columns:repeat(6,1fr);gap:50px 30px}
+.serv{grid-column:span 2;text-align:center}
+.serv:nth-child(4){grid-column:2 / span 2}
+.serv svg{width:54px;height:54px;fill:var(--verde);margin:0 auto 18px}
+.serv h3{font-family:Roboto;font-weight:500;font-size:17px;text-transform:uppercase;margin-bottom:12px}
+.serv p{font-size:14px;color:#333;max-width:300px;margin:0 auto}
+
+/* ---------- quem somos ---------- */
+.quem{background:var(--cinza);padding:30px 0 80px}
+.quem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.quem-logo{display:flex;justify-content:center}
+.quem-logo svg{width:min(380px,100%);height:auto}
+.quem h2,.titulo{font-family:Roboto;font-weight:500;color:var(--verde);font-size:24px;text-transform:uppercase;margin-bottom:18px}
+.quem p{font-size:15px;margin-bottom:16px}
+.quem b{color:var(--verde);font-weight:500}
+
+/* ---------- projetos ---------- */
+.projetos{background:var(--cinza);padding:20px 0 70px}
+.projetos .titulo{text-align:center;font-size:32px;margin-bottom:46px}
+.obras{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.obra h3{font-family:Roboto;font-weight:500;color:var(--verde);font-size:22px;line-height:1.2;margin-bottom:12px}
+.obra .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.obra .fotos button{border:0;padding:0;cursor:zoom-in;background:#ccc;aspect-ratio:3/4;overflow:hidden}
+.obra .fotos img{width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}
+.obra .fotos button:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.obra p{font-size:13.5px;color:#444;margin-top:10px}
+
+/* ---------- contato ---------- */
+.contato{background:var(--cinza);padding:40px 0 70px}
+.contato .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.contato .titulo{font-size:28px;text-transform:none;margin-bottom:14px}
+.contato .dados{font-family:Roboto;font-weight:500;font-size:14px;color:var(--verde)}
+.contato .dados p{margin:6px 0 6px 6px}
+.contato .dados strong{color:var(--texto);font-weight:500}
+.icones{display:flex;gap:10px;justify-content:flex-start}
+.icones a{width:50px;height:50px;border-radius:6px;display:grid;place-items:center;transition:transform .15s}
+.icones a:hover{transform:translateY(-3px)}
+.icones svg{width:22px;height:22px;fill:#fff}
+.i-tel{background:#000}.i-mapa{background:var(--verm)}.i-zap{background:#1f9a3a}.i-insta{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.mapa{grid-column:1 / -1;margin-top:20px;border:0;width:100%;height:300px;border-radius:6px;filter:grayscale(.2)}
+
+footer{background:#1f1f1f;color:#ddd;text-align:center;font-family:Montserrat;font-size:13px;padding:30px 0}
+
+/* botão flutuante */
+.zap-flut{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.zap-flut svg{width:30px;height:30px;fill:#fff}
+.subir{position:fixed;right:28px;bottom:90px;z-index:60;width:42px;height:42px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s;font-size:20px}
+.subir.on{opacity:.85;pointer-events:auto}
+
+/* visualizador de fotos */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:4px}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:42px;cursor:pointer;padding:14px;line-height:1}
+.lb .x{top:10px;right:16px}
+.lb .ant{left:10px}.lb .prox{right:10px}
+.lb .leg{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-family:Montserrat;font-size:14px}
+
+/* entrada suave */
+.surge{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.surge.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- celular ---------- */
+@media (max-width:980px){
+  .capa-mosaico{display:none}
+  .obras{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .topo{height:76px}
+  .marca svg{height:50px}
+  .menu-btn{display:block}
+  nav{position:absolute;top:76px;left:0;right:0;background:#fafafa;max-height:0;overflow:hidden;transition:max-height .3s;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+  nav.aberto{max-height:340px}
+  nav ul{flex-direction:column;gap:0;padding:8px 0}
+  nav a{display:block;padding:14px 6%;border:0}
+  .capa{min-height:86vh}
+  .capa-txt{padding-bottom:60px}
+  .grade-serv{grid-template-columns:1fr;gap:44px}
+  .serv,.serv:nth-child(4){grid-column:auto}
+  .quem .wrap,.contato .wrap{grid-template-columns:1fr}
+  .quem-logo svg{width:220px}
+  .obras{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- logo em vetor (refeita da logo do Instagram) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="casinha" viewBox="0 0 220 90">
+      <path d="M8 62 L92 8 L176 62" fill="none" stroke="#d0312d" stroke-width="13" stroke-linejoin="miter"/>
+      <path d="M120 30 L162 6 L214 38" fill="none" stroke="#1d2a44" stroke-width="11"/>
+      <rect x="150" y="2" width="12" height="20" fill="#1d2a44"/>
+      <rect x="66" y="44" width="10" height="10" fill="#1d2a44"/><rect x="79" y="44" width="10" height="10" fill="#1d2a44"/>
+      <rect x="66" y="57" width="10" height="10" fill="#1d2a44"/><rect x="79" y="57" width="10" height="10" fill="#1d2a44"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap topo">
+    <a href="#inicio" class="marca" aria-label="Construlima – início">
+      <svg viewBox="0 0 240 118" role="img" aria-label="Construlima">
+        <use href="#casinha" x="10" y="0" width="220" height="70"/>
+        <text x="120" y="98" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="34" fill="#178a3a" textLength="226" lengthAdjust="spacingAndGlyphs">CONSTRULIMA</text>
+        <text x="120" y="115" text-anchor="middle" font-family="Montserrat,Arial" font-weight="700" font-size="11.5" fill="#1d2a44" letter-spacing="3.2">CONSTRUTORA</text>
+      </svg>
+    </a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Home</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="capa" id="inicio">
+  <div class="capa-fundo"></div>
+  <div class="capa-mosaico" aria-hidden="true">
+    <img src="img/p08.jpg" alt=""><img src="img/p03.jpg" alt=""><img src="img/p10.jpg" alt="">
+  </div>
+  <div class="wrap">
+    <div class="capa-txt">
+      <small>Amparo/SP e região</small>
+      <h1>Realizamos o seu sonho da casa própria</h1>
+      <p>Serviços de engenharia, projeto e construção, reformas em geral, porcelanatos e azulejos.</p>
+      <div class="botoes">
+        <a class="btn" href="tel:+5519996277183">Ligue agora</a>
+        <a class="btn verm" href="https://wa.me/5519996277183?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Construlima%20e%20gostaria%20de%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">Solicite uma cotação</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap grade-serv">
+    <div class="serv surge">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v10h6v-6h2v6h6V11h3L12 3z"/></svg>
+      <h3>Projeto e Construção</h3>
+      <p>Do projeto à entrega das chaves: construção de casas e obras residenciais e comerciais, com acompanhamento de engenharia.</p>
+    </div>
+    <div class="serv surge">
+      <svg viewBox="0 0 24 24"><path d="M22.7 19 13.6 9.9c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+      <h3>Reformas em Geral</h3>
+      <p>Reformas residenciais e comerciais: ampliação, alvenaria, acabamento, hidráulica, elétrica e pintura.</p>
+    </div>
+    <div class="serv surge">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+      <h3>Porcelanatos e Azulejos</h3>
+      <p>Assentamento de porcelanato, azulejo, pastilhas e revestimentos de parede e piso, com acabamento caprichado.</p>
+    </div>
+    <div class="serv surge">
+      <svg viewBox="0 0 24 24"><path d="M2 5h9v4H2V5zm11 0h9v4h-9V5zM2 11h4v4H2v-4zm6 0h9v4H8v-4zm11 0h3v4h-3v-4zM2 17h9v4H2v-4zm11 0h9v4h-9v-4z"/></svg>
+      <h3>Pedreiro e Alvenaria</h3>
+      <p>Equipe de pedreiros para alvenaria, fundação, contrapiso e estrutura, em obras de todos os tamanhos.</p>
+    </div>
+    <div class="serv surge">
+      <svg viewBox="0 0 24 24"><path d="M3 21h18v-2H3v2zM5 17h2V8H5v9zm4 0h2V4H9v13zm4 0h2v-7h-2v7zm4 0h2V6h-2v11z"/></svg>
+      <h3>Serviços de Engenharia</h3>
+      <p>Projetos, marcação de obra, orçamento e acompanhamento técnico para você construir com segurança.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quem" id="quem-somos">
+  <div class="wrap">
+    <div class="quem-logo surge">
+      <svg viewBox="0 0 220 90" role="img" aria-label="Símbolo da Construlima"><use href="#casinha"/></svg>
+    </div>
+    <div class="surge">
+      <h2>Quem somos</h2>
+      <p>A <b>CONSTRULIMA</b> é uma construtora de Amparo/SP que trabalha com serviços de engenharia, projeto e construção, reformas em geral, porcelanatos e azulejos.</p>
+      <p>Atendemos obras residenciais e comerciais, da marcação do terreno ao acabamento, sempre com qualidade, agilidade e dentro dos prazos.</p>
+      <p>Para nós, cada obra é o sonho de alguém. Por isso trabalhamos com dedicação, transparência e respeito aos nossos clientes.</p>
+      <p>A nossa missão é simples: <b>realizar o seu sonho da casa própria</b>. #imagineERealize</p>
+    </div>
+  </div>
+</section>
+
+<section class="projetos" id="portfolio">
+  <div class="wrap">
+    <h2 class="titulo">Alguns projetos</h2>
+    <div class="obras" id="obras"></div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div>
+      <h2 class="titulo">Contato</h2>
+      <div class="dados">
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5519996277183" target="_blank" rel="noopener">(19) 99627-7183</a></p>
+        <p><strong>Endereço:</strong> Rua Agnelo Bastos, 53 – Jd. Santa Júlia – Amparo/SP</p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/construlima_construtora/" target="_blank" rel="noopener">@construlima_construtora</a></p>
+      </div>
+    </div>
+    <div class="icones">
+      <a class="i-tel" href="tel:+5519996277183" aria-label="Ligar"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+      <a class="i-mapa" href="https://www.google.com/maps/search/?api=1&query=Rua+Agnelo+Bastos+53+Amparo+SP" target="_blank" rel="noopener" aria-label="Ver no mapa"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></a>
+      <a class="i-zap" href="https://wa.me/5519996277183" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#zap"/></svg></a>
+      <a class="i-insta" href="https://www.instagram.com/construlima_construtora/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.4 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.2-1.7.2-6.5.1-8.2zm-2.2 10a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.8-.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8z"/></svg></a>
+    </div>
+    <iframe class="mapa" title="Mapa – Construlima em Amparo/SP" loading="lazy" src="https://www.google.com/maps?q=Rua+Agnelo+Bastos+53+Jardim+Santa+J%C3%BAlia+Amparo+SP&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>Copyright ©<span id="ano"></span> Construlima Construtora · Amparo/SP</footer>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="zap" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6a11.8 11.8 0 0 0 5.7 1.4C18.5 23.8 24 18.5 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></symbol></svg>
+
+<a class="zap-flut" href="https://wa.me/5519996277183?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Construlima." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><use href="#zap"/></svg></a>
+<a class="subir" href="#inicio" aria-label="Voltar ao topo">↑</a>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Foto da obra">
+  <button class="x" aria-label="Fechar">×</button>
+  <button class="ant" aria-label="Foto anterior">‹</button>
+  <img alt="">
+  <button class="prox" aria-label="Próxima foto">›</button>
+  <div class="leg"></div>
+</div>
+
+<script>
+// Obras: para incluir fotos novas, coloque o arquivo em img/ e acrescente aqui.
+const OBRAS = [
+  { nome: 'Supermercado Guarani', txt: 'Empreitada de pedreiro e acabamento: alvenaria, assentamento de pastilhas e preparo de piso.',
+    fotos: ['p02','p03','p04','p05','p06','p07'] },
+  { nome: 'Casa em Serra Negra', txt: 'Marcação da obra, terraplenagem e fundação de uma casa nova.',
+    fotos: ['p10','p09','p11','p12'] },
+  { nome: 'Projetos e Acabamentos', txt: 'Projeto de interiores e acabamento de banheiro com porcelanato.',
+    fotos: ['p01','p08'] },
+];
+
+const obrasEl = document.getElementById('obras');
+const todas = [];
+OBRAS.forEach(o => {
+  const d = document.createElement('div');
+  d.className = 'obra surge';
+  d.innerHTML = `<h3>${o.nome}</h3><div class="fotos"></div><p>${o.txt}</p>`;
+  const f = d.querySelector('.fotos');
+  o.fotos.forEach(n => {
+    const i = todas.length;
+    todas.push({ src: `img/${n}.jpg`, leg: o.nome });
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Ampliar foto – ${o.nome}`);
+    b.innerHTML = `<img src="img/${n}.jpg" alt="${o.nome}" loading="lazy">`;
+    b.onclick = () => abrir(i);
+    f.appendChild(b);
+  });
+  obrasEl.appendChild(d);
+});
+
+// visualizador
+const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img'), lbLeg = lb.querySelector('.leg');
+let atual = 0;
+function abrir(i){ atual = (i + todas.length) % todas.length; lbImg.src = todas[atual].src; lbLeg.textContent = todas[atual].leg; lb.classList.add('on'); }
+function fechar(){ lb.classList.remove('on'); }
+lb.querySelector('.x').onclick = fechar;
+lb.querySelector('.ant').onclick = e => { e.stopPropagation(); abrir(atual - 1); };
+lb.querySelector('.prox').onclick = e => { e.stopPropagation(); abrir(atual + 1); };
+lb.onclick = e => { if (e.target === lb) fechar(); };
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') fechar();
+  if (e.key === 'ArrowLeft') abrir(atual - 1);
+  if (e.key === 'ArrowRight') abrir(atual + 1);
+});
+
+// menu do celular
+const btn = document.querySelector('.menu-btn'), nav = document.querySelector('nav');
+btn.onclick = () => { const a = nav.classList.toggle('aberto'); btn.setAttribute('aria-expanded', a); };
+nav.querySelectorAll('a').forEach(a => a.onclick = () => nav.classList.remove('aberto'));
+
+// entrada suave e botão de subir
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.surge').forEach(el => io.observe(el));
+const subir = document.querySelector('.subir');
+addEventListener('scroll', () => subir.classList.toggle('on', scrollY > 600), { passive: true });
+document.getElementById('ano').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
